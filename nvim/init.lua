@@ -42,9 +42,6 @@ require('lazy').setup({
             'mason-org/mason.nvim',
             opts = {}
         },
-        {
-            'ziglang/zig.vim',
-        },
         { 'hrsh7th/nvim-cmp' },
         { 'hrsh7th/cmp-nvim-lsp' },
         { 'L3MON4D3/LuaSnip' },
@@ -176,18 +173,18 @@ vim.lsp.config('rust-analyzer', {
 })
 vim.lsp.enable('rust-analyzer')
 
-vim.lsp.config('zls', {
-    cmd = { 'zls' },
-    filetypes = { 'zig' },
+vim.lsp.config('clangd', {
+    cmd = { 'clangd' },
+    filetypes = { 'c' },
 })
-vim.lsp.enable('zls')
+vim.lsp.enable('clangd')
 
 require('nvim-treesitter').install({
     "c",
     "go",
     "lua",
     "rust",
-    "zig",
+    "python",
 })
 
 vim.api.nvim_create_autocmd('FileType', {
@@ -199,10 +196,10 @@ vim.api.nvim_create_autocmd('FileType', {
     callback = function() vim.treesitter.start() end,
 })
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'zig' },
+    pattern = { 'python' },
     callback = function() vim.treesitter.start() end,
 })
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'python' },
+    pattern = { 'lua' },
     callback = function() vim.treesitter.start() end,
 })
