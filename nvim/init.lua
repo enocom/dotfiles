@@ -124,6 +124,13 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
 })
 
 vim.api.nvim_create_autocmd('BufWritePre', {
+    pattern = '*.py',
+    callback = function()
+        vim.lsp.buf.format({ name = 'ruff' })
+    end
+})
+
+vim.api.nvim_create_autocmd('BufWritePre', {
     pattern = '*.go',
     callback = function()
         vim.lsp.buf.code_action({
@@ -179,12 +186,69 @@ vim.lsp.config('clangd', {
 })
 vim.lsp.enable('clangd')
 
+vim.lsp.config('pyright', {
+    cmd = { 'pyright-langserver', '--stdio' },
+    filetypes = { 'python' },
+    settings = {
+        python = {
+            analysis = {
+                autoSearchPaths = true,
+                useLibraryCodeForTypes = true,
+            }
+        }
+    }
+})
+vim.lsp.enable('pyright')
+
+-- Ruff handles linting diagnostics and formatting
+vim.lsp.config('ruff', {
+    cmd = { 'ruff', 'server' },
+    filetypes = { 'python' },
+})
+vim.lsp.enable('ruff')
+
 require('nvim-treesitter').install({
     "c",
     "go",
     "lua",
     "rust",
     "python",
+})
+
+local cmp = require('cmp')
+local luasnip = require('luasnip')
+
+cmp.setup({
+    snippet = {
+        expand = function(args) luasnip.lsp_expand(args.body) end,
+    },
+    mapping = cmp.mapping.preset.insert({
+        ['<C-b>']     = cmp.mapping.scroll_docs(-4),
+        ['<C-f>']     = cmp.mapping.scroll_docs(4),
+        ['<C-Space>'] = cmp.mapping.complete(),
+        ['<C-e>']     = cmp.mapping.abort(),
+        ['<CR>']      = cmp.mapping.confirm({ select = true }),
+        ['<Tab>'] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+                cmp.select_next_item()
+            elseif luasnip.expand_or_jumpable() then
+                luasnip.expand_or_jump()
+            else
+                fallback()
+            end
+        end, { 'i', 's' }),
+        ['<S-Tab>'] = cmp.mapping(function(fallback)
+            if cmp.visible() then
+                cmp.select_prev_item()
+            else
+                fallback()
+            end
+        end, { 'i', 's' }),
+    }),
+    sources = cmp.config.sources({
+        { name = 'nvim_lsp' },
+        { name = 'luasnip' },
+    }),
 })
 
 vim.api.nvim_create_autocmd('FileType', {
