@@ -40,7 +40,19 @@ require('lazy').setup({
         },
         {
             'mason-org/mason.nvim',
-            opts = {}
+            opts = {},
+        },
+        {
+            'mason-org/mason-lspconfig.nvim',
+            opts = {
+                ensure_installed = {
+                    'lua_ls',
+                    'gopls',
+                    'rust_analyzer',
+                    'clangd',
+                    'ruff',
+                },
+            },
         },
         { 'hrsh7th/nvim-cmp' },
         { 'hrsh7th/cmp-nvim-lsp' },
@@ -113,10 +125,6 @@ vim.opt.signcolumn     = "yes"
 vim.opt.updatetime     = 50
 vim.opt.colorcolumn    = "80"
 
-vim.opt.relativenumber = true
-
-vim.o.winborder        = "rounded"
-
 -- Strip trailing whitespace on save.
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
     pattern = { "*" },
@@ -187,7 +195,8 @@ vim.lsp.config('clangd', {
 vim.lsp.enable('clangd')
 
 -- pylsp: completions, navigation, and mypy diagnostics (via pylsp-mypy)
--- ruff: linting diagnostics and formatting
+-- Install: uv tool install python-lsp-server --with pylsp-mypy
+-- ruff: linting diagnostics and formatting (auto-installed by Mason)
 vim.lsp.config('pylsp', {
     cmd = { 'pylsp' },
     filetypes = { 'python' },
@@ -269,18 +278,6 @@ cmp.setup({
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'go' },
-    callback = function() vim.treesitter.start() end,
-})
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'rust' },
-    callback = function() vim.treesitter.start() end,
-})
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'python' },
-    callback = function() vim.treesitter.start() end,
-})
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'lua' },
+    pattern = { 'c', 'go', 'lua', 'rust', 'python' },
     callback = function() vim.treesitter.start() end,
 })
