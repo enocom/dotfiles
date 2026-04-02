@@ -186,24 +186,41 @@ vim.lsp.config('clangd', {
 })
 vim.lsp.enable('clangd')
 
-vim.lsp.config('pyright', {
-    cmd = { 'pyright-langserver', '--stdio' },
+-- pylsp: completions, navigation, and mypy diagnostics (via pylsp-mypy)
+-- ruff: linting diagnostics and formatting
+vim.lsp.config('pylsp', {
+    cmd = { 'pylsp' },
     filetypes = { 'python' },
+    root_markers = { 'pyproject.toml', '.git' },
     settings = {
-        python = {
-            analysis = {
-                autoSearchPaths = true,
-                useLibraryCodeForTypes = true,
-            }
-        }
-    }
+        pylsp = {
+            plugins = {
+                -- Disable built-in linters/formatters — ruff handles these
+                pycodestyle = { enabled = false },
+                pyflakes = { enabled = false },
+                mccabe = { enabled = false },
+                autopep8 = { enabled = false },
+                yapf = { enabled = false },
+                -- mypy via pylsp-mypy
+                pylsp_mypy = {
+                    enabled = true,
+                    live_mode = false,  -- run on save, not on every keystroke
+                },
+            },
+        },
+    },
 })
-vim.lsp.enable('pyright')
+vim.lsp.enable('pylsp')
 
 -- Ruff handles linting diagnostics and formatting
 vim.lsp.config('ruff', {
     cmd = { 'ruff', 'server' },
     filetypes = { 'python' },
+    root_markers = { 'pyproject.toml', 'ruff.toml', '.ruff.toml', '.git' },
+    on_attach = function(client)
+        -- Disable hover in favor of pylsp
+        client.server_capabilities.hoverProvider = false
+    end,
 })
 vim.lsp.enable('ruff')
 
