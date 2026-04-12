@@ -1,31 +1,33 @@
 # dotfiles
 
-This is a collection of useful odds and ends. I try to keep the files
-here as minimal as possible.
+A collection of useful odds and ends, kept as minimal as possible.
 
-## Current tools:
+## Tools
 
 - [Alacritty][alacritty]
-- [Zsh][zsh] configured with a simplified version of [Prezto][prezto]
 - [Neovim][neovim] with Lua-based configuration
 - [tmux][]
+- [Zsh][zsh]
 
 [alacritty]: https://alacritty.org
 [neovim]: https://neovim.io
-[prezto]: https://github.com/sorin-ionescu/prezto
 [tmux]: https://github.com/tmux/tmux/wiki
 [zsh]: https://www.zsh.org
 
 ## Installation
 
-``` shell
-# NeoVim installation
-ln -s ~/workspace/dotiles/nvim ~/.config/nvim
+Clone the repo, then run the install script:
 
-# Zsh setup
-# Set the ZDOTDIR to the zsh directory wherever it is on disk
-echo 'export ZDOTDIR="${HOME}/workspace/dotfiles/zsh"' | sudo tee -a /etc/zshenv
-
-# tmux setup
-ln -s ~/workspace/dotfiles/tmux.conf ~/.tmux.conf
+```shell
+git clone <repo-url> ~/workspace/dotfiles
+cd ~/workspace/dotfiles
+./install.sh
 ```
+
+The script:
+- Sets `ZDOTDIR` in `/etc/zshenv` so zsh loads config directly from this repo (requires `sudo`)
+- Symlinks `nvim/` to `~/.config/nvim`
+- Symlinks `tmux.conf` to `~/.tmux.conf`
+- Symlinks `alacritty.toml` to `~/.config/alacritty/alacritty.toml`
+
+It is safe to run more than once — existing links are left in place.
