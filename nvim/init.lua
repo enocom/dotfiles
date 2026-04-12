@@ -1,3 +1,6 @@
+-- Dependencies for a new machine setup:
+--   brew install tree-sitter tree-sitter-cli
+
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
