@@ -64,12 +64,13 @@ alias grep='grep --color=auto'
 
 # Prompt
 # Uses the built-in vcs_info to show the current git branch and dirty state.
-# Format: (branch ±) directory つ/ⓧ
+# Format: (branch ±) directory $
 autoload -Uz add-zsh-hook vcs_info
 zstyle ':vcs_info:git:*' formats '(%F{blue}%b%f%u%c)'
 zstyle ':vcs_info:git:*' actionformats '(%F{blue}%b%f|%a%u%c)'
 zstyle ':vcs_info:*' check-for-changes yes
-zstyle ':vcs_info:git:*' unstagedstr ' %B%F{red}±%f%b'
+zstyle ':vcs_info:git:*' unstagedstr ' %F{red}±%f'
+zstyle ':vcs_info:git:*' stagedstr ' %F{yellow}●%f'
 # Capture $? before vcs_info runs and overwrites it, then store the indicator
 # as a variable so the prompt string can reference it directly.
 _prompt_indicator="%F{green}つ%f "
