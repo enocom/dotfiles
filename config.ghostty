@@ -1,0 +1,7 @@
+cursor-style-blink = false
+mouse-hide-while-typing = true
+macos-titlebar-proxy-icon = hidden
+title = " "
+font-feature = -calt
+font-feature = -liga
+font-feature = -dlig
